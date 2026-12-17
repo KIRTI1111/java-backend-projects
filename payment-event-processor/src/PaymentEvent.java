@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public final class PaymentEvent {
 
@@ -36,6 +37,22 @@ public final class PaymentEvent {
                 + "]";
     }
 
-    
+    @Override
+    public int hashCode() {
+        return Objects.hash(eventId);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+
+        if (obj == null || getClass() != obj.getClass())
+            return false;
+
+        PaymentEvent other = (PaymentEvent) obj;
+
+        return Objects.equals(eventId, other.eventId);
+    }
 
 }
