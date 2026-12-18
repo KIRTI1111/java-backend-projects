@@ -1,38 +1,40 @@
-import java.util.HashSet;
-import java.util.Set;
-
 public class PaymentEventProcessor {
 
-    private final Set<PaymentEvent> processedEvents = new HashSet<>();
+    private final ProcessedEventRepository repository;
     private final PaymentEventValidator validator = new PaymentEventValidator();
+
+    public PaymentEventProcessor(ProcessedEventRepository repository){
+        this.repository = repository;
+    }
 
     public void processEvent(PaymentEvent event) {
         validator.validate(event);
-        boolean isNewEvent = processedEvents.add(event);
 
-        if (!isNewEvent) {
-            System.out.println("Duplicate event: " + event.getEventId());
+        boolean isNewEvent = repository.registerIfNew(event.eventId());
+
+        if(!isNewEvent){
+            System.out.println("Duplicate event: " + event.eventId());
             return;
         }
 
-        System.out.println("Processing event: " + event.getEventId());
+        System.out.println("Processing event: " + event.eventId());
         handlePaymentStatus(event);
     }
 
     private void handlePaymentStatus(PaymentEvent event) {
 
-        switch (event.getStatus()) {
+        switch (event.status()) {
             case SUCCESS ->
                 System.out.println("Payment confirmed for order: "
-                        + event.getOrderId());
+                        + event.orderId());
 
             case FAILED ->
                 System.out.println("Payment failed for order: "
-                        + event.getOrderId());
+                        + event.orderId());
 
             case PENDING ->
                 System.out.println("Awaiting payment for order: "
-                        + event.getOrderId());
+                        + event.orderId());
         }
     }
 

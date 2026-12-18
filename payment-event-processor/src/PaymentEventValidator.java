@@ -7,16 +7,16 @@ public class PaymentEventValidator {
         if (event == null) {
             throw new InvalidPaymentEventException("Payment event cannot be null");
         }
-        if (event.getEventId() == null || event.getEventId().isBlank()) {
+        if (event.eventId() == null || event.eventId().isBlank()) {
             throw new InvalidPaymentEventException("Event ID cannot be null or blank");
         }
-        if (event.getOrderId() == null || event.getOrderId().isBlank()) {
+        if (event.orderId() == null || event.orderId().isBlank()) {
             throw new InvalidPaymentEventException("Order ID cannot be null or blank");
         }
-        if (event.getAmount() == null || event.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
+        if (event.amount() == null || event.amount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidPaymentEventException("Amount must be greater than zero");
         }
-        if (event.getStatus() == null) {
+        if (event.status() == null) {
             throw new InvalidPaymentEventException("Payment status cannot be null");
         }
     }
