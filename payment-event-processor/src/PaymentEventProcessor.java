@@ -8,6 +8,9 @@ public class PaymentEventProcessor {
     }
 
     public void processEvent(PaymentEvent event) {
+
+        System.out.println("Thread: " + Thread.currentThread().getName());
+
         validator.validate(event);
 
         boolean isNewEvent = repository.registerIfNew(event.eventId());
